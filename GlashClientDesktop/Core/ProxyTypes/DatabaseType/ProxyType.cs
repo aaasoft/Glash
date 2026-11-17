@@ -151,16 +151,22 @@ Firebird:
                                 view = RegistryView.Registry64;
                             else
                                 view = RegistryView.Default;
-                            var localMachineKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view);
-                            //从注册表中读取NSIS的安装目录
-                            var regKey = localMachineKey.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\HeidiSQL_is1", false);
-                            if (regKey == null)
-                            {
-                                throw new IOException(Locale<ProxyType>.GetString("Can't found {0},please install {0} first.","HeidiSQL"));
-                            }
-                            var installLocation = regKey.GetValue("InstallLocation").ToString();
-                            var exeFile = Path.Combine(installLocation, "heidisql.exe");
 
+                            RegistryHive[] findRegistryHives= [RegistryHive.CurrentUser,RegistryHive.LocalMachine];
+                            string exeFile=null;
+                            foreach(var registryHive in findRegistryHives)
+                            {
+                                var key = RegistryKey.OpenBaseKey(registryHive, view);
+                                //从注册表中读取NSIS的安装目录
+                                var regKey = key.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\HeidiSQL_is1", false);
+                                if (regKey == null)
+                                    continue;
+                                var installLocation = regKey.GetValue("InstallLocation").ToString();
+                                exeFile = Path.Combine(installLocation, "heidisql.exe");
+                                break;
+                            }
+                            if(string.IsNullOrEmpty(exeFile))
+                                throw new IOException(Locale<ProxyType>.GetString("Can't found {0},please install {0} first.","HeidiSQL"));
                             var process = Process.Start(exeFile,$"--nettype={NetType} --library={Library} --host={GetLocalIPAddress(t.Config.LocalIPAddress)} --port={t.LocalPort} --user={User} --password={Password}");
                             WaitForProcessMainWindow(process);
                         }
