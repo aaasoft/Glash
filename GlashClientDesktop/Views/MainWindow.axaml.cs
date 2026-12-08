@@ -57,7 +57,7 @@ namespace GlashClientDesktop.Views
             }
             if (ReverseProxyManager.Instance.ListenPort < 0)
                 MessageBox.ShowAsync(Locale<MainWindow>.GetString("All web proxy ports not avaliable, Web proxy domain will not avaliable."), Locale<MainWindow>.GetString("Warn"));
-            else if (ReverseProxyManager.Instance.ListenPort != 80)
+            else if (ReverseProxyManager.Instance.ListenPort != 80 && !OperatingSystem.IsMacOS())
                 MessageBox.ShowAsync(Locale<MainWindow>.GetString("Web proxy listen port 80 error, will use other port for web proxy."), Locale<MainWindow>.GetString("Warn"));
         }
 
