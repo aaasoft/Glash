@@ -91,6 +91,11 @@ password 51:b:{GetRdpPassWord(Password)}
                     throw;
                 }
             }
+            else if (OperatingSystem.IsMacOS())
+            {
+                var process = Process.Start("open", ["-n", "-a", "Windows App", $"rdp://full%20address=s%3A{t.Config.LocalIPAddress}%3A{t.LocalPort}&username=s%3A{User}&password=s%3A{Password}"]);
+                WaitForProcessMainWindow(process);
+            }
             else if (OperatingSystem.IsLinux())
             {
                 var content = $@"
