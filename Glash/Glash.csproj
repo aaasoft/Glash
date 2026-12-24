@@ -24,7 +24,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Quick.Protocol" Version="2.9.7" />
+		<PackageReference Include="Quick.Protocol" Version="2.9.8" />
 	</ItemGroup>
 	
 </Project>
