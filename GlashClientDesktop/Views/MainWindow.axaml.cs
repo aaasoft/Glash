@@ -20,7 +20,7 @@ namespace GlashClientDesktop.Views
         {
             InitializeComponent();
         }
-
+        
         protected override void OnLoaded(RoutedEventArgs e)
         {
             base.OnLoaded(e);
