@@ -30,15 +30,21 @@ namespace GlashClientDesktop
                     ProxyTypeManager.Instance.Init();
 
                     var dbFile = "Config.litedb";
-                    //如果是在非Windows操作系统上
-                    if (!OperatingSystem.IsWindows())
+                    //如果是在Windows操作系统上
+                    if (OperatingSystem.IsWindows())
+                    {
+#if DEBUG
+                        dbFile = Path.Combine(AppContext.BaseDirectory, dbFile);
+#endif
+                    }
+                    //否则在非Windows操作系统上
+                    else
                     {
                         var configFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), nameof(GlashClientDesktop));
                         if (!Directory.Exists(configFolder))
                             Directory.CreateDirectory(configFolder);
                         dbFile = Path.Combine(configFolder, dbFile);
                     }
-
                     ConfigDbContext.Init(dbFile, modelBuilder =>
                     {
                         modelBuilder.Entity<Model.Connection>(c =>
